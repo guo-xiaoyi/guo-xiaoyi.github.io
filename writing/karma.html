@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karmic Thinking | Xiaoyi Guo</title>
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      chtml: { scale: 0.95 }
+    };
+  </script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+  <style>
+    body {
+      font-family: "Libertinus Serif", "Times New Roman", Times, serif;
+      margin: 0;
+      padding: 0;
+      background: #dddddd;
+      color: #1a1a1a;
+      line-height: 1.7;
+      font-size: 12pt;
+    }
+
+    nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+
+    .nav-title {
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 3.5rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.2rem;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 2.4rem 0 0.8rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    h3 {
+      margin: 1.6rem 0 0.6rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .article-meta {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .article-lead {
+      font-size: 1.05rem;
+      margin: 0 0 1.8rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: #bdbdbd;
+      margin: 2rem 0;
+    }
+
+    .note {
+      border-left: 3px solid #777;
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      color: #444;
+    }
+
+    .panel {
+      background: #efefef;
+      border: 1px solid #cfcfcf;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin: 1.2rem 0;
+    }
+
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 0.8rem 0 0;
+    }
+
+    .kpi div {
+      background: #f9f9f9;
+      border: 1px solid #d7d7d7;
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .kpi b {
+      display: block;
+      font-size: 0.9rem;
+      color: #555;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    th, td {
+      padding: 0.35rem 0.9rem;
+      text-align: center;
+      border-bottom: 1px solid #cfcfcf;
+    }
+
+    thead th {
+      border-bottom: 1.5px solid #888;
+      font-weight: 600;
+    }
+
+    figure {
+      margin: 1.5rem 0;
+    }
+
+    figure svg {
+      display: block;
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    figcaption {
+      color: #555;
+      font-size: 0.92rem;
+      margin-top: 0.6rem;
+      line-height: 1.5;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 1.4rem;
+    }
+
+    li + li {
+      margin-top: 0.3rem;
+    }
+
+    .small {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.9em;
+      color: #777;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .container {
+        padding: 2rem 1rem 3rem;
+      }
+
+      .kpi {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-title" href="../index.html">Xiaoyi Guo</a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../writing.html">My writing</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="article-header">
+      <h1>Good deeds and floods: when a true effect keeps a false belief alive</h1>
+      <div class="article-meta">October 2026 | Theory note (work in progress) | 12 min read</div>
+      <p class="article-lead">
+        Many people I know behave a bit "better" when things get risky: they donate before an exam, help a stranger before a
+        flight, or are extra nice to colleagues before a job market. There is now empirical evidence that people indeed behave more
+        morally under riskier circumstances (e.g., Chen et al., 2025). I wanted a model of <i>why</i> such a belief survives
+        learning, and what it does to decisions. This page is a simplified version of a short theory note. I keep the math light
+        and focus on intuitions. If you want the full note with proofs, drop me an email.
+      </p>
+    </header>
+
+    <div class="divider"></div>
+
+    <div class="panel">
+      <p>
+        I use karma as a leading example of a more general error: <b>overgeneralizing a genuine causal effect</b>. Moral behavior
+        really helps through one channel. The agent learns this, but she packs the effect into a single parameter ("merit") and lets
+        it work through a second channel where it has no effect at all.
+      </p>
+
+      <div class="kpi">
+        <div>
+          <b>Parasitism</b>
+          The false belief cannot survive on its own. It lives only because the true effect exists.
+        </div>
+        <div>
+          <b>More feedback can hurt</b>
+          Seeing only the final outcome leads to correct decisions; seeing more detail leads to distorted ones.
+        </div>
+        <div>
+          <b>Beliefs and actions feed each other</b>
+          The more often she acts morally, the larger the benefit she learns, and the more she acts morally.
+        </div>
+        <div>
+          <b>Multiple regimes</b>
+          With strong feedback, a "low-morality" and a "high-morality" regime can both sustain themselves.
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1) The story: floods and community</h2>
+      <p>
+        Imagine you live in a region where a flood happens with probability $q$. Before you know whether the flood comes, you
+        decide whether to contribute to your community (call it the moral action $M$) or not (the self-regarding action $S$).
+        Contributing costs you $c &gt; 0$.
+      </p>
+      <p>
+        Contributing does <b>not</b> stop the flood. Needless to say, the rain does not care about you. But if the flood comes,
+        the people you helped will help you back, and you recover with probability $\rho$. If you did not contribute and the
+        flood comes, you are on your own and the outcome is bad.
+      </p>
+      <p>
+        So in the true world there are two things to keep apart:
+      </p>
+      <ul>
+        <li><b>Prevention</b>: does $M$ change the chance of the flood $H$? <i>No.</i></li>
+        <li><b>Recovery</b>: does $M$ change the chance of a bad outcome given a flood? <i>Yes, by $\rho$.</i></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2) The model in a few lines</h2>
+
+      <h3>The true world</h3>
+      <p>
+        The agent sees the flood indicator $H$ and the final outcome $Y \in \{G, B\}$ (good or bad). The true probabilities are:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>no flood, good</th><th>flood, good</th><th>flood, bad</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>$S$</td><td>$1-q$</td><td>$0$</td><td>$q$</td></tr>
+            <tr><td>$M$</td><td>$1-q$</td><td>$q\rho$</td><td>$q(1-\rho)$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        So the true reduction in the probability of a bad outcome from acting morally is simply $q\rho$.
+      </p>
+
+      <h3>What the agent believes: karma</h3>
+      <p>
+        The agent has one parameter $n$ for "how much moral behavior pays off", plus a baseline flood probability $m$. She believes
+        $n$ works through <i>both</i> channels:
+      </p>
+      $$
+        \text{flood probability: } \; S \mapsto m, \quad M \mapsto m(1-n), \qquad
+        \text{bad given flood: } \; S \mapsto 1, \quad M \mapsto 1-n.
+      $$
+      <p>
+        Hence she thinks $\Pr(B \mid M) = m(1-n)^2$, and her perceived benefit of acting morally is
+      </p>
+      $$ d = m - m(1-n)^2 = m(2n - n^2). $$
+      <p>
+        This is the karmic belief. She gets the qualitative part right (helping your community helps you after a flood), but she
+        lets the same "merit" also reduce the flood itself.
+      </p>
+
+      <div class="note">
+        A useful benchmark: give her two separate parameters, $n_1$ for prevention and $n_2$ for recovery. That model is correct
+        (set $n_1 = 0$, $n_2 = \rho$). So the mistake is <b>not</b> that she considers a link from good deeds to floods. Data could
+        kill such a link. The mistake is the restriction $n_1 = n_2$: one shared parameter that cannot adjust separately for the two
+        channels.
+      </div>
+
+      <h3>How she chooses</h3>
+      <p>
+        Outcomes are worth $\Delta u(\sigma) = u(w_G) - u(w_B)$ in utility, where $\sigma$ is how much is at stake. Each period she
+        also gets a private taste shock, so her choice is noisy (a standard logit with noise scale $\tau$). Given a perceived benefit
+        $d$, she acts morally with probability
+      </p>
+      $$ p = \Lambda_\tau\big(d \, \Delta u(\sigma) - c\big), \qquad \Lambda_\tau(z) = \frac{1}{1 + e^{-z/\tau}}. $$
+      <p>
+        Under correct beliefs, $d = q\rho$, and I call the resulting frequency $p^0(\sigma)$.
+      </p>
+    </section>
+
+    <section>
+      <h2>3) How the agent learns: a tug of war</h2>
+      <p>
+        The agent believes her model is right and tries to fit the data with it. In the long run, her belief settles at the
+        parameters that fit the data best (in Kullback-Leibler sense; this is the
+        <i>Berk-Nash equilibrium</i> idea of Esponda and Pouzo, 2016). If she acts morally with frequency $p$, she fits three
+        kinds of data:
+      </p>
+      $$
+        K(m,n;p) = \underbrace{(1-p)\,D_{KL}(q \,\|\, m)}_{\text{floods under } S}
+        + \underbrace{p\,D_{KL}\big(q \,\|\, m(1-n)\big)}_{\text{floods under } M}
+        + \underbrace{pq\,D_{KL}(\rho \,\|\, n)}_{\text{recovery under } M}.
+      $$
+      <p>
+        Now think about the pulls on $n$:
+      </p>
+      <ul>
+        <li>The flood data under $M$ say "floods happen just as often when you are good", so they pull $n$ <b>toward 0</b>.</li>
+        <li>The recovery data say "you do recover more often when you are good", so they pull $n$ <b>toward $\rho$</b>.</li>
+      </ul>
+      <p>
+        The best-fitting $n^*$ ends up stretched in between: $\rho/2 &lt; n^* &lt; \rho$. And the baseline $m^*$ moves above $q$
+        to make up for the flood reduction that her model wrongly predicts under $M$. So she overestimates how dangerous the world is
+        when she is "bad", and underestimates how much good deeds help recovery.
+      </p>
+
+      <h3>The key monotonicity</h3>
+      <p>
+        Here is the part that matters most later. The pseudo-true belief depends on how often she acts morally, and the perceived
+        benefit $d(p)$ is <b>strictly increasing</b> in $p$.
+      </p>
+      <p>
+        Intuition: when $p$ is low, most of her data come from $S$, which pins $m$ down at $q$. A positive $n$ would then make her
+        model badly underpredict floods under $M$, so $n$ stays small. When $p$ is high, the $S$ data get little weight. She can
+        raise $m$ and move $n$ closer to $\rho$ at a low fitting cost. So the more she behaves morally, the more she believes in it.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 600 300" role="img" aria-label="Perceived benefit d(p) increases in p and stays above the true benefit q rho">
+          <line x1="60" y1="250" x2="545" y2="250" stroke="#1a1a1a" stroke-width="1"/>
+          <line x1="60" y1="250" x2="60" y2="25" stroke="#1a1a1a" stroke-width="1"/>
+          <g font-family="Libertinus Serif, Times New Roman, serif" font-size="14" fill="#1a1a1a">
+            <line x1="60" y1="250" x2="60" y2="255" stroke="#1a1a1a"/>
+            <line x1="300" y1="250" x2="300" y2="255" stroke="#1a1a1a"/>
+            <line x1="540" y1="250" x2="540" y2="255" stroke="#1a1a1a"/>
+            <text x="60" y="272" text-anchor="middle">0</text>
+            <text x="300" y="272" text-anchor="middle">0.5</text>
+            <text x="540" y="272" text-anchor="middle">1</text>
+            <text x="300" y="293" text-anchor="middle" font-style="italic">p (frequency of moral behavior)</text>
+            <line x1="55" y1="181.25" x2="60" y2="181.25" stroke="#1a1a1a"/>
+            <line x1="55" y1="112.5" x2="60" y2="112.5" stroke="#1a1a1a"/>
+            <line x1="55" y1="43.75" x2="60" y2="43.75" stroke="#1a1a1a"/>
+            <text x="50" y="255" text-anchor="end">0</text>
+            <text x="50" y="186" text-anchor="end">0.05</text>
+            <text x="50" y="117" text-anchor="end">0.10</text>
+            <text x="50" y="48" text-anchor="end">0.15</text>
+          </g>
+          <line x1="60" y1="167.5" x2="540" y2="167.5" stroke="#888" stroke-width="2" stroke-dasharray="6 5"/>
+          <polyline fill="none" stroke="#1a1a1a" stroke-width="2.4"
+            points="60.5,136.0 72.5,135.0 84.4,134.0 96.4,133.0 108.4,132.0 120.4,131.0 132.3,129.9 144.3,128.8 156.3,127.7 168.3,126.5 180.2,125.3 192.2,124.1 204.2,122.8 216.2,121.5 228.1,120.1 240.1,118.7 252.1,117.3 264.1,115.8 276.0,114.3 288.0,112.7 300.0,111.0 312.0,109.3 324.0,107.5 335.9,105.6 347.9,103.6 359.9,101.6 371.9,99.4 383.8,97.2 395.8,94.8 407.8,92.3 419.8,89.7 431.7,86.9 443.7,83.9 455.7,80.8 467.7,77.4 479.6,73.7 491.6,69.8 503.6,65.5 515.6,60.8 527.5,55.7 539.5,49.9"/>
+          <g font-family="Libertinus Serif, Times New Roman, serif" font-size="15">
+            <text x="400" y="80" fill="#1a1a1a" font-style="italic">d(p): learned benefit</text>
+            <text x="400" y="190" fill="#666" font-style="italic">qρ: true benefit</text>
+          </g>
+        </svg>
+        <figcaption>
+          The learned benefit of moral behavior $d(p)$ under refined feedback (black), against the true benefit $q\rho$ (dashed),
+          for $q = 0.2$ and $\rho = 0.3$. The more often she acts morally, the more she believes it pays off. As $p \to 1$, it
+          approaches $q\rho(2-\rho)/(1-\rho) \approx 0.146$, more than twice the truth.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>4) Result 1: overgeneralization is parasitic</h2>
+      <p>
+        The false channel is the perceived reduction in the flood itself, $m^* n^*$. Two cases:
+      </p>
+      <ul>
+        <li>If moral behavior does nothing ($\rho = 0$): all data push $n$ to zero. The false belief dies and she behaves exactly as
+          under correct beliefs.</li>
+        <li>If moral behavior really helps recovery ($\rho &gt; 0$): the recovery data require $n &gt; 0$, and since the same $n$
+          also enters the flood probability, she always believes good deeds reduce floods a little ($m^* n^* &gt; 0$).</li>
+      </ul>
+      <p>
+        So the false belief is parasitic on the true one. It cannot survive on its own, but the true effect keeps it alive. I find
+        this a nice way to think about why superstitions are so sticky: they are often attached to something that actually works.
+      </p>
+      <p class="small">
+        Note this does not say she always acts "too morally". Relative to the truth, $m^* &gt; q$ pushes the perceived benefit up,
+        while $n^* &lt; \rho$ pushes it down. Parasitism is about the survival of the false channel, not the direction of the
+        behavioral bias.
+      </p>
+    </section>
+
+    <section>
+      <h2>5) Result 2: more detailed feedback can make decisions worse</h2>
+      <p>
+        Compare two situations:
+      </p>
+      <ul>
+        <li><b>Coarse feedback</b>: she only sees the final outcome $Y$ (did things end well or not?).</li>
+        <li><b>Refined feedback</b>: she sees both whether the flood happened ($H$) and the final outcome $Y$.</li>
+      </ul>
+
+      <h3>Coarse feedback: wrong story, right decision</h3>
+      <p>
+        With only $Y$, she just needs $\Pr(B \mid S) = q$ and $\Pr(B\mid M) = q(1-\rho)$. Her model can match both exactly with
+      </p>
+      $$ m = q, \qquad (1-n)^2 = 1 - \rho \;\;\Longrightarrow\;\; d = q\rho. $$
+      <p>
+        Her causal story is wrong (she still thinks part of the benefit is flood prevention), but she cannot tell, and it does not
+        matter: the only thing that enters her payoff is the probability of the final outcome, and that is right. So she chooses
+        exactly $p^0(\sigma)$.
+      </p>
+
+      <h3>Refined feedback: the data expose what the model cannot fit</h3>
+      <p>
+        Once she sees $H$, the data clearly say that good deeds do not stop floods but do help recovery. Her one-parameter model
+        cannot represent "zero here, $\rho$ there". It has to compromise (the tug of war above), and the compromise generally
+        distorts the probability of the final outcome, which is exactly what matters for her decision.
+      </p>
+      <p>
+        The welfare loss has a clean form. If she chooses $M$ with frequency $x$ instead of the correct $p^0$, she loses
+      </p>
+      $$ W^0(p^0) - W^0(x) = \tau \, D_{KL}\big(x \,\|\, p^0\big) &gt; 0 \quad \text{whenever } x \neq p^0. $$
+      <p>
+        That is, the loss is the "distance" between what she does and what she should do, scaled by how noisy her tastes are. And
+        since $d(p)$ is strictly increasing, the refined-feedback choice coincides with the correct one for at most one value of $p$.
+      </p>
+      <p>
+        When floods are relatively rare ($q &lt; 1 - \rho$) and moral behavior is already common, the refined-feedback agent
+        overestimates the benefit and acts morally <b>too often</b>. In the figure above, the black curve sits above the dashed line
+        everywhere.
+      </p>
+
+      <div class="note">
+        This is not the usual "less information is better" story. Under a correct model, seeing $H$ could never hurt. The problem
+        comes from the interaction of richer data with a coarse model: projecting the joint data onto the model and then looking at
+        the final outcome is not the same as looking at the final outcome first and then projecting. Information that her model
+        cannot digest ends up contaminating the part of the model that she actually uses.
+      </div>
+    </section>
+
+    <section>
+      <h2>6) Result 3: beliefs and actions feed each other</h2>
+      <p>
+        Under refined feedback, an equilibrium is a frequency $p^*$ such that, if she learns from behaving at $p^*$, she then wants to
+        behave at $p^*$:
+      </p>
+      $$ p^* = \Lambda_\tau\big(d(p^*)\,\Delta u(\sigma) - c\big). $$
+      <p>
+        Because $d(p)$ increases in $p$, beliefs and actions are complements. Whether this creates multiple equilibria depends on
+        how strong the loop is. Define the strength of the feedback as
+      </p>
+      $$ \mathcal{F}(q,\rho) = \sup_{p \in (0,1)} \; p(1-p)\, d'(p). $$
+      <ul>
+        <li><b>Weak feedback</b>, $\Delta u(\sigma)\,\mathcal{F} &lt; \tau$: there is a unique equilibrium for every cost $c$.</li>
+        <li><b>Strong feedback</b>, $\Delta u(\sigma)\,\mathcal{F} &gt; \tau$: there is a range of costs with (at least) three
+          equilibria. A low one and a high one are stable, and the middle one is unstable and separates the two.</li>
+      </ul>
+      <p>
+        The three ingredients of the loop are easy to read off the local slope at an equilibrium,
+        $\frac{p^*(1-p^*)}{\tau}\, d'(p^*)\, \Delta u(\sigma)$: how responsive choices are, how much behavior moves beliefs, and how much
+        is at stake. Taste noise $\tau$ dampens all of it.
+      </p>
+      <p>
+        In words: in a low regime, people rarely act morally, so they learn that it does not pay much, so they rarely act morally.
+        In a high regime, people act morally a lot, learn that it pays a lot, and keep doing it. The correctly specified agent has no
+        such loop, because her perceived benefit is just the constant $q\rho$.
+      </p>
+    </section>
+
+    <section>
+      <h2>7) What about higher stakes?</h2>
+      <p>
+        For a fixed belief, higher stakes $\sigma$ raise moral behavior. But this is also true under correct beliefs (with $d$
+        replaced by $q\rho$), so a positive stakes effect alone is <b>not</b> evidence of karmic thinking. This is relevant if one
+        wants to test the model with data like Chen et al. (2025).
+      </p>
+      <p>
+        What is different is that higher stakes strengthen the loop: along a stable equilibrium branch,
+      </p>
+      $$
+        \frac{\mathrm{d}p^*}{\mathrm{d}\sigma}
+        = \frac{\Lambda_\tau'(\cdot)\, d(p^*)\, \Delta u'(\sigma)}{1 - \Lambda_\tau'(\cdot)\, d'(p^*)\, \Delta u(\sigma)},
+      $$
+      <p>
+        where the denominator is positive but shrinks as the belief-action feedback gets stronger. So the stakes effect is amplified,
+        and higher stakes also make the multiplicity condition easier to satisfy.
+      </p>
+    </section>
+
+    <section>
+      <h2>8) What I want to do next</h2>
+      <p>
+        In this note the overgeneralization is exogenous: I simply give the agent the coarse model. Two things I am thinking about:
+      </p>
+      <ul>
+        <li>Does the "more feedback can hurt" result extend beyond this binary setup? The relevant condition seems to be that the
+          coarse model fits the payoff-relevant marginal distribution, while the projection with refined feedback does not
+          preserve it.</li>
+        <li>Letting the agent choose between the coarse model $(m,n)$ and the separable model $(m,n_1,n_2)$. This needs care: with
+          infinite learning, a one-time complexity penalty is eventually swamped by the better fit of the separable model.
+          Persistent karmic thinking would need a per-period cognitive cost, limited memory, or a finite horizon. Rare hazards
+          should then slow down the discovery of the false channel, since the useful observations only come when a flood actually
+          happens.</li>
+      </ul>
+      <p>
+        Comments are very welcome.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>References</h2>
+      <ul>
+        <li>Chen et al. (2025).</li>
+        <li>Esponda, I. and Pouzo, D. (2016). Berk-Nash equilibrium: A framework for modeling agents with misspecified models. <i>Econometrica</i>.</li>
+        <li>Spiegler, R. (2016). Bayesian networks and boundedly rational expectations. <i>Quarterly Journal of Economics</i>.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="../writing.html">Back to writing</a>
+    </footer>
+  </main>
+</body>
+</html>
