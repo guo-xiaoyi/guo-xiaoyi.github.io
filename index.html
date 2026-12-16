@@ -6,14 +6,35 @@
   <title>Personal Website of Xiaoyi Guo</title>
   <link rel="stylesheet" href="assets/fonts.css">
   <style>
+    /* Libertinus has a small x-height, so 12pt reads small. 19px base, scaled
+       from the reader's own browser setting (118.75% of 16px). */
+    html {
+      font-size: 118.75%;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       font-family: "Libertinus Serif", "Times New Roman", Times, serif;
       margin: 0;
       padding: 0;
       background: #dddddd;
       color: #1a1a1a;
-      line-height: 1.7;
-      font-size: 12pt;
+      line-height: 1.6;
+      font-size: 1rem;
+      font-kerning: normal;
+      font-variant-ligatures: common-ligatures;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Keep lines at a book-like length (~75 characters) */
+    .intro-text,
+    section {
+      max-width: 36em;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.85em;
     }
 
     nav {
@@ -83,13 +104,15 @@
 
     h1 {
       margin: 0 0 1.5rem;
-      font-size: 2.2rem;
+      font-size: 2rem;
+      line-height: 1.2;
       font-weight: 600;
     }
 
     h2 {
       margin: 2.5rem 0 1rem;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
+      line-height: 1.3;
       font-weight: 600;
     }
 
@@ -110,7 +133,7 @@
     }
 
     .muted {
-      color: #555;
+      color: #444;
       font-size: 0.95em;
     }
 
@@ -124,14 +147,79 @@
       white-space: nowrap;
     }
 
+    /* Research entries. An entry with an abstract is a <details>: click the
+       title to show it. An entry without one is a plain <p class="project">. */
+    .project {
+      margin: 1em 0;
+    }
+
+    details.project summary {
+      position: relative;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.project summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* small triangle hanging in the left margin, so titles stay aligned */
+    details.project summary::before {
+      content: "▸";
+      position: absolute;
+      left: -1em;
+      color: #666;
+      transition: transform 0.2s ease;
+    }
+
+    details.project[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    details.project summary:hover strong {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    .abstract {
+      margin: 0.5em 0 0;
+      padding-left: 0.9em;
+      border-left: 2px solid #b5b5b5;
+      color: #333;
+      font-size: 0.95em;
+    }
+
+    .abstract p {
+      margin: 0;
+    }
+
+    details.project[open] .abstract {
+      animation: abstract-in 0.22s ease-out;
+    }
+
+    @keyframes abstract-in {
+      from { opacity: 0; transform: translateY(-0.3em); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      details.project summary::before { transition: none; }
+      details.project[open] .abstract { animation: none; }
+    }
+
     footer {
       margin-top: 4rem;
       font-size: 0.9em;
-      color: #777;
+      color: #5a5a5a;
       text-align: center;
     }
 
     @media (max-width: 720px) {
+      html {
+        font-size: 112.5%;
+      }
+
       .intro {
         flex-direction: column;
       }
@@ -165,7 +253,7 @@
 
       <p>
         I am a doctoral researcher at the <a href="https://sbf.unisg.ch/en/" target="_blank">Swiss Institute of Banking and Finance</a> at the 
-        <a href="https://www.unisg.ch/en/" target="_blank">University of St. Gallen</a>. Before joining St. Gallen, I studied at the <a href="https://www.awi.uni-heidelberg.de/en/" target="_blank">Alfred Weber Institute</a> at <a href="https://www.uni-heidelberg.de/en/" target="_blank">Heidelberg University</a> and Institute of Economics and of Mathematics at <a href="https://www.uni-freiburg.de/en/" target="_blank">Freiburg University</a>, and I worked at <a href="https://www.zew.de/en/" target="_blank">ZEW Mannheim</a>.
+        <a href="https://www.unisg.ch/en/" target="_blank">University of St. Gallen</a>. Before joining St. Gallen, I studied at the <a href="https://www.awi.uni-heidelberg.de/en/" target="_blank">Alfred Weber Institute</a> at <a href="https://www.uni-heidelberg.de/en/" target="_blank">Heidelberg University</a> and in both the economics and the mathematics departments at the <a href="https://www.uni-freiburg.de/en/" target="_blank">University of Freiburg</a>, and I worked at <a href="https://www.zew.de/en/" target="_blank">ZEW Mannheim</a>.
       </p>
 
       <p>My research focuses on decision theory, behavioral economics, and microeconomics.</p>
@@ -187,35 +275,49 @@
       <p>LinkedIn: <a href="https://www.linkedin.com/in/xiaoyiguo00" target="_blank">linkedin.com/in/xiaoyiguo00</a></p>
     </section>
 
-    <section id="education">
+    <section id="research">
       <h2>My Research</h2>
-      <p class="muted">News: I will work under the new SNSF project <a href="https://data.snf.ch/grants/grant/10008038" target="_blank"> "Risk, Time, and Decision-Making"</a> from October 2026. These projects will be (mostly) funded by this funding scheme.</p>
-      <p><strong>Correlation neglect for intertemporal prospects</strong>
-        <br/>Joint work with Matthias Weber<br/></p>
-      <p><strong>Optimal Stopping with Unrecognized Errors</strong></p>
-      <p><strong>Overgeneralized Causal Beliefs (a theory note)</strong></p>
+      <p class="muted">News: Since October 2026, I have been working on the SNSF project <a href="https://data.snf.ch/grants/grant/10008038" target="_blank">"Risk, Time, and Decision-Making"</a>, which (mostly) funds the projects below.</p>
 
-        
+      <!-- To give a project an abstract, use this shape (the abstract is optional):
+      <details class="project">
+        <summary><strong>Title</strong></summary>
+        <div class="abstract"><p>Abstract text.</p></div>
+      </details>
+      Without an abstract:  <p class="project"><strong>Title</strong></p> -->
+      <p class="project"><strong>Correlation neglect for intertemporal prospects</strong> (with Matthias Weber)</p>
 
+      <details class="project">
+
+        <summary><strong>Optimal Stopping with Unrecognized Errors</strong></summary>
+        <div class="abstract">
+          <p>People judge for themselves which steps of their reasoning are useful. I study a decision maker who buys costly observations, classifies each as informative or noise from a noisy cue, and treats her classifications as exact. She reads the cue in light of her current belief about how productive her deliberation is. Her beliefs therefore shape the readings from which she updates them. Three results follow. First, she overinfers most from readings that confirm her belief, and a short run of false negatives leads her to abandon questions on which her deliberation is productive. Second, accepted noise raises her confidence and weakens the response of her answer to the truth. An agent who overestimates signal precision responds too strongly instead. Third, learning does not correct her, because her beliefs generate the data from which she learns. With sharp perception her beliefs about her productivity remain too extreme. With blurred perception she comes to believe that her first reading decides all later ones. I propose an experiment that records each reading together with its true quality.</p>
+        </div>
+      </details>
+      
+      <details class="project">
+        <summary><strong>Overgeneralized Causal Beliefs</strong></summary>
+        <div class="abstract">
+          <p>In this note, I use karmic belief as a leading example of a more general error: the overgeneralization of a genuine causal effect. Moral behavior has a real consequence through one channel. The agent learns this effect, but she attributes it to a single underlying parameter that she also lets operate through a second, independent channel. The false belief is therefore parasitic: it survives learning only because the true effect exists. This observation is useful for describing the mechanism but is not the main result of the note.</p>
+        </div>
+      </details>
     </section>
 
-        <section id="education">
+    <section id="teaching">
       <h2>Teaching</h2>
-      <p><strong>University of St. Gallen</strong>
-      </p>
+      <p>University of St. Gallen::</p>
 
       <ul>
         <li>Behavioral Finance (MA)</li>
         <li>Behavioral and Experimental Economics (BA)</li>
         <li>Research Seminar in Behavioral Finance (MA)</li>
-        <li>I supervise bachelor's and master's theses, too. If you are interested in working with me and Prof. Weber, please drop me an email.</li>
       </ul>
 
-
+      <p>I also supervise bachelor's and master's theses. If you are interested in working with me and Prof. Weber, please drop me an email.</p>
     </section>
 
     <footer>
-      &copy; 2025 Xiaoyi Guo. All rights reserved. 
+      &copy; 2026 Xiaoyi Guo. All rights reserved. 
       <br>
       <span class="visually-hidden-counter" aria-hidden="true">
         <!-- Flag Counter stats: https://info.flagcounter.com/tvfK -->

@@ -6,14 +6,35 @@
   <title>Xiaoyi Guo</title>
   <link rel="stylesheet" href="assets/fonts.css">
   <style>
+    /* Libertinus has a small x-height, so 12pt reads small. 19px base, scaled
+       from the reader's own browser setting (118.75% of 16px). */
+    html {
+      font-size: 118.75%;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       font-family: "Libertinus Serif", "Times New Roman", Times, serif;
       margin: 0;
       padding: 0;
       background: #dddddd;
       color: #1a1a1a;
-      line-height: 1.7;
-      font-size: 12pt;
+      line-height: 1.6;
+      font-size: 1rem;
+      font-kerning: normal;
+      font-variant-ligatures: common-ligatures;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Keep lines at a book-like length (~75 characters) */
+    .intro-text,
+    section {
+      max-width: 36em;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.85em;
     }
 
     nav {
@@ -90,13 +111,15 @@
 
     h1 {
       margin: 0 0 1.5rem;
-      font-size: 2.2rem;
+      font-size: 2rem;
+      line-height: 1.2;
       font-weight: 600;
     }
 
     h2 {
       margin: 2.5rem 0 1rem;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
+      line-height: 1.3;
       font-weight: 600;
     }
 
@@ -117,18 +140,22 @@
     }
 
     .muted {
-      color: #555;
+      color: #444;
       font-size: 0.95em;
     }
 
     footer {
       margin-top: 4rem;
       font-size: 0.9em;
-      color: #777;
+      color: #5a5a5a;
       text-align: center;
     }
 
     @media (max-width: 720px) {
+      html {
+        font-size: 112.5%;
+      }
+
       .intro {
         flex-direction: column;
       }
@@ -158,7 +185,7 @@
       <section id="about">
       <h2>My Writing</h2>
       <p>
-        I write about experimental design, economic thought analysis, and other non-academic topics. You may find sometimes there are articles you have read before but disappeared, this is because I occasionally clean up my writings and this is fore sure not Mandela effect.
+        I write about experimental design, economic thought analysis, and other non-academic topics. You may find sometimes there are articles you have read before but disappeared, this is because I occasionally clean up my writings and this is for sure not Mandela effect.
       </p>
 
       <h3>my writing in economic context</h3>
@@ -168,12 +195,9 @@
             <li><a href="writing/homeeffect.html">Evaluating home effect in <i>Tour de France</i></a></li>
         </ul>
       <h3>misc</h3>
-      <ul>
         <ul>
             <li><a href="writing/talkingsex.html">My designed posters for the Dutch-Chinese Workshop Series of Sex Education</a> </li>
-             <li>My Erdős number is 5 (E. G. de Giorgi - T. Hens - P. J. Herings - L. A. Kóczy) </li>
-        </ul>
-
+            <li>My Erdős number is 5 (E. G. de Giorgi - T. Hens - P. J. Herings - L. A. Kóczy) </li>
         </ul>
     </section>
 
